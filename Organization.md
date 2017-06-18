@@ -72,13 +72,51 @@ Jekyll also provides a mechanism called ["includes"](https://jekyllrb.com/docs/i
 Look inside the `/_layouts/home.html` file. There's a line:
 
 ```
-        {% include navigation.html %}
+{% include navigation.html %}
 ```
 
 This tells Jekyll to look in the `/_includes/` directory for a file named `navigation.html` and insert its contents here.
 
 Most includes are just that — they allow you to have smaller pieces of HTML that can be used across the rest of your site, again reducing the amount of copy-and-paste that goes on.
 
+You can also pass variables to includes. The include at `/_includes/redirect.html` can be passed variables named `name` and `target`. An example can be found in the `/store.html` page:
 
+```
+{% include redirect.html name="Team Store" target="https://squareup.com/store/university-of-utah-club-swimming" %}
+```
+
+Variables passed should be quoted to be sure Liquid (the template engine inside Jekyll) will read everything correctly.
 
 # Data
+
+The last major component of the organization of the files is the `/_data/` directory.
+
+Files stored in here can be used to provide the information which builds up the site. It's almost like having a database, except without the database. (I'm so good with analogies, huh?)
+
+For an example, check out `/_data/officers.yml`. The data files must be written in the YAML language, which is similar to JSON in some ways. I won't bother teaching the syntax of YAML; [Ansible has some good documentation on it that you can use](http://docs.ansible.com/ansible/YAMLSyntax.html).
+
+The `/_data/officers.yml` file is used in the `/about/officers.html` page. Open up the page source and you'll see something like:
+
+```html
+{% for officer in site.data.officers %}
+    <h2>{{ officer.name }}</h2>
+    <h4>{{ officer.contact }}</h4>
+    <p>{{ officer.info }}</p>
+{% endfor %}
+```
+
+(This code has been simplified for this excerpt.)
+
+Back in the YAML file, you can see that the officers generally have a `name` attribute, some `contact` information, and `info` about their position. These values are what Jekyll is generating the site with.
+
+Jekyll's ability to read these YAML files significantly increases efficiency and reduces the chance for copy/paste errors. Once the HTML for a page is correct, you can update the data files and the content on the site changes.
+
+Always opt to create data files for information which may change by season, or for lists of information. You do not need to bother if it's for something like the description of the team's mission, or for the heading information on pages like the Alumni page (though you could move this to the YAML data files if you really wanted to).
+
+## Member Data
+
+The individual member data is a bit tricky. This is where a database really would be handy.
+
+In an effort to make look-ups easy, at the end of each season (or rather when a new roster is made) I move the current YAML files into a year-specific directory, and then create new files in their place at `/_data/members/women.yml` and `/_data/members/men.yml`. There are templates in the comments at the top of each of these files currently; I would encourage that these templates are moved to the new versions of the file to ensure consistency.
+
+See [[Generating member profile pages]] for more information about what to do when the roster changes.
