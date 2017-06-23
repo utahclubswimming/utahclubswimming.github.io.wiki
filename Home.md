@@ -15,3 +15,11 @@ You'll want to set up your computer as a development environment to test changes
    - or you can install Anaconda or else use Homebrew; I use Homebrew
 
 Once all these requirements are met, you'll be able to generate the website locally via `jekyll serve`. At this point you can go to a web browser and navigate to the URL `localhost:4000` to see the local version of the website.
+
+# Management
+
+Talk to the previous administrator to gain access to this repository or the domain management.
+
+# Domain name
+
+The domain name has to be configured as per [these instructions](https://help.github.com/articles/quick-start-setting-up-a-custom-domain/).
