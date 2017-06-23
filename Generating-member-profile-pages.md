@@ -4,7 +4,7 @@ Each team member needs an individual `.html` page to display the content. These 
 
 # Ain't nobody got time for that
 
-I wrote a simple Python script called [`build_member_pages.py`](https://github.com/utahclubswimming/utahclubswimming.github.io/blob/master/build_member_pages.py). If you don't know Python, that's okay — the script works.
+I wrote a simple Python script called [`build_member_pages.py`](https://github.com/utahclubswimming/utahclubswimming.github.io/blob/master/build_member_pages.py). If you don't know Python, that's okay — the script works. I do assume you know how to run commands from your command-line (Terminal in macOS).
 
 You must run the script from the base directory of the repository on your computer. Once there, simply do `python3 build_member_pages.py` and it will take care of the rest. (It does require Python version 3.x to work.)
 
